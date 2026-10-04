@@ -71,8 +71,22 @@ function decodeEntities(s) {
     .replace(/&amp;/g, "&")
 }
 
+// Strip HTML tags. Applied twice inside textOf(): once before entity decoding
+// and again after. Decoding turns &lt;img src=...&gt; back into a literal tag,
+// so a single pass lets feed-supplied markup survive into the display layer --
+// and Text.AutoText is Qt's default, which would fetch it as a remote image.
+// Idempotent, so the second pass costs nothing on already-clean text.
+function stripTags(s) {
+  return String(s || "").replace(/<[^>]*>/g, "")
+}
+
+// Single chokepoint for every feed-derived string we render: readings title,
+// section labels, citations, reading runs, memorial names and podcast titles.
+// Because tags are stripped on both sides of entity decoding, no decoded feed
+// text can contain markup at all, so render sites cannot be tricked into
+// fetching a remote image even if one omits an explicit textFormat.
 function textOf(html) {
-  return decodeEntities(String(html || "").replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim()
+  return stripTags(decodeEntities(stripTags(String(html || "")))).replace(/\s+/g, " ").trim()
 }
 
 // Split an HTML line into styled runs [{text, italic}] preserving <em>

@@ -1201,6 +1201,11 @@ Panel {
               Text {
                 width: parent.width
                 text: root.headerTitle.toUpperCase()
+                // Untrusted decoded RSS title. PlainText is a security boundary,
+                // not a style choice: Text.AutoText is Qt's DEFAULT, and its
+                // heuristic will fetch inline <img> from feed-supplied markup.
+                // Uppercasing does not help -- HTML tags are case-insensitive.
+                textFormat: Text.PlainText
                 color: Qt.darker(root.bar.foreground, 1.4)
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.body
@@ -1368,6 +1373,9 @@ Panel {
                     : sectionHeader.avail
                   text: modelData.label
                   color: Qt.darker(root.bar.foreground, 1.4)
+                  // Untrusted decoded section label (feed <h4>). See the note on
+                  // textFormat at the header title: AutoText is Qt's default.
+                  textFormat: Text.PlainText
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.bodySmall
                   font.letterSpacing: 1
