@@ -1385,6 +1385,10 @@ Panel {
                     : sectionHeader.avail
                   horizontalAlignment: sectionHeader.fits ? Text.AlignRight : Text.AlignLeft
                   text: sectionHeader.headerCite
+                  // Untrusted decoded feed citation. PlainText is the default,
+                  // but state it explicitly: this is a security boundary, and an
+                  // entity-smuggled tag could otherwise be reconstructed here.
+                  textFormat: Text.PlainText
                   color: Qt.darker(root.bar.foreground, 1.5)
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.bodySmall
@@ -1413,11 +1417,21 @@ Panel {
                   Repeater {
                     model: verseLine.modelData.parts
 
+                    // Text format is a security boundary, not a style choice.
+                    // Plain: untrusted decoded feed text. Never use AutoText/RichText
+                    // here -- Model.textOf() strips tags *before* decoding entities,
+                    // so a feed can smuggle markup through as &lt;img src=...&gt; and
+                    // have it reconstructed into a live tag, which AutoText would
+                    // then fetch as a remote image request. Entities are already
+                    // decoded in Model.js, so plain text loses nothing.
+                    // Rich: only locally built prose from proseParagraphsHtml(),
+                    // where every token went through escapeHtml(), so the only tags
+                    // present are the <i> wrappers we added ourselves.
                     Text {
                       x: Style.space(16) + (verseLine.modelData.rich === true ? 0 : (index > 0 ? root.verseIndent : 0))
                       width: bibleColumn.width - Style.space(32) - (verseLine.modelData.rich === true ? 0 : (index > 0 ? root.verseIndent : 0))
                       text: modelData
-                      textFormat: verseLine.modelData.rich === true ? Text.RichText : Text.AutoText
+                      textFormat: verseLine.modelData.rich === true ? Text.RichText : Text.PlainText
                       color: root.bar.foreground
                       font.family: root.bar.fontFamily
                       font.pixelSize: Style.font.body
