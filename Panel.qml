@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "LectionaryCalendar.js" as Cal
@@ -186,8 +187,8 @@ Panel {
     return String(parts.join(" \u2014 "))
   }
 
-  // Contrast target: the keyboard-popup card paints Color.popups.background.
-  readonly property color surfaceBackground: Color.popups.background
+  // Contrast target: the keyboard-popup card paints Commons.Color.popups.background.
+  readonly property color surfaceBackground: Commons.Color.popups.background
 
   // 0..1: 1 guarantees liturgical text clears WCAG AA on this surface; lower
   // values interpolate back toward the raw tint (richer colour, weaker
@@ -840,7 +841,7 @@ Panel {
     width: Style.space(22)
     height: Style.space(22)
     radius: Style.cornerRadius
-    color: navBtn.active && navArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent"
+    color: navBtn.active && navArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent"
 
     Text {
       anchors.centerIn: parent
@@ -874,7 +875,7 @@ Panel {
     width: Style.space(30)
     height: Style.space(30)
     radius: height / 2
-    color: tbtn.enabled && tArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : (tbtn.enabled ? Style.normalFillFor(root.bar.foreground, Color.accent) : "transparent")
+    color: tbtn.enabled && tArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : (tbtn.enabled ? Style.normalFillFor(root.bar.foreground, Commons.Color.accent) : "transparent")
 
     Text {
       anchors.centerIn: parent
@@ -1119,8 +1120,8 @@ Panel {
                     anchors.fill: parent
                     anchors.margins: 0
                     radius: Style.cornerRadius
-                    color: dayCell.isSelected ? Style.selectedFillFor(root.bar.foreground, Color.accent)
-                      : (dayCell.hasContent && dayArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent")
+                    color: dayCell.isSelected ? Style.selectedFillFor(root.bar.foreground, Commons.Color.accent)
+                      : (dayCell.hasContent && dayArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent")
                   }
 
                   Rectangle {
@@ -1275,8 +1276,8 @@ Panel {
                   width: tabLabel.implicitWidth + Style.space(16)
                   height: Style.space(22)
                   radius: Style.cornerRadius
-                  color: index === root.activeTab ? Style.selectedFillFor(root.bar.foreground, Color.accent)
-                    : (tabArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent")
+                  color: index === root.activeTab ? Style.selectedFillFor(root.bar.foreground, Commons.Color.accent)
+                    : (tabArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent")
 
                   Text {
                     id: tabLabel
@@ -1315,8 +1316,8 @@ Panel {
                 width: copyReadingsLabel.implicitWidth + Style.space(16)
                 height: Style.space(20)
                 radius: Style.cornerRadius
-                color: readingsCopied ? Style.selectedFillFor(root.bar.foreground, Color.accent)
-                  : (copyReadingsArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent")
+                color: readingsCopied ? Style.selectedFillFor(root.bar.foreground, Commons.Color.accent)
+                  : (copyReadingsArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent")
                 border.width: readingsCopied ? 0 : 1
                 border.color: Qt.alpha(root.bar.foreground, 0.35)
 
@@ -1486,7 +1487,7 @@ Panel {
               width: readOnlineLabel.implicitWidth + Style.space(16)
               height: Style.space(20)
               radius: Style.cornerRadius
-              color: readOnlineArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent"
+              color: readOnlineArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent"
               border.width: 1
               border.color: Qt.alpha(root.bar.foreground, 0.35)
 
@@ -1514,7 +1515,7 @@ Panel {
               width: fetchLabel.implicitWidth + Style.space(16)
               height: Style.space(20)
               radius: Style.cornerRadius
-              color: fetchArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent"
+              color: fetchArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent"
               border.width: 1
               border.color: Qt.alpha(root.bar.foreground, 0.35)
 
@@ -1565,7 +1566,7 @@ Panel {
 
               Rectangle {
                 anchors.fill: parent
-                color: rosaryArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent"
+                color: rosaryArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent"
                 z: -1
               }
             }
@@ -1624,7 +1625,7 @@ Panel {
               Rectangle {
                 anchors.fill: parent
                 radius: Style.cornerRadius
-                color: creditsToggleArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent"
+                color: creditsToggleArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent"
                 z: -1
               }
             }
@@ -1709,7 +1710,7 @@ Panel {
               width: Style.space(34)
               height: Style.space(34)
               radius: height / 2
-              color: playArea.containsMouse && playArea.enabled ? Style.hoverFillFor(root.bar.foreground, Color.accent) : Style.normalFillFor(root.bar.foreground, Color.accent)
+              color: playArea.containsMouse && playArea.enabled ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : Style.normalFillFor(root.bar.foreground, Commons.Color.accent)
               border.width: 1
               border.color: Qt.alpha(root.bar.foreground, 0.3)
 

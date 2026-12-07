@@ -57,8 +57,13 @@ BarWidget {
   }
 
   visible: panelLoader.item && panelLoader.item.label !== ""
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // On a horizontal bar the cross keeps the icon button's natural width and
+  // the bar's thickness. On a left/right bar it takes the bar's thickness on
+  // the cross axis, while its length along the bar stays one icon slot.
+  // `fixedEdge` is injected by the bar host and keeps the mark pinned to the
+  // edge its section grows from.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()

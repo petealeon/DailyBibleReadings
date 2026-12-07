@@ -61,10 +61,10 @@ if [[ -f $SHELL_JSON ]] && command -v jq >/dev/null 2>&1 &&
   jq -e --arg id "$PLUGIN_ID" '.bar.layout[][]? | select(.id == $id)' \
     "$SHELL_JSON" >/dev/null 2>&1; then
   echo "Widget already on the bar — refreshing placement"
-  omarchy bar put "$PLUGIN_ID" --section center
+  omarchy bar put "$PLUGIN_ID" --section centerEnd
 else
-  omarchy plugin enable "$PLUGIN_ID" --section center
+  omarchy plugin enable "$PLUGIN_ID" --section centerEnd
 fi
 
 omarchy restart shell
-echo "Done — look for the cross in the centre of the menu bar."
+echo "Done — look for the cross beside the clock in the menu bar."

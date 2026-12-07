@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "petealeon.dailybiblereadings",
   "name": "Daily Bible Readings",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "author": "petealeon",
   "description": "Daily Mass readings with matching podcast playback, liturgical calendar, and rosary mysteries",
   "kinds": [
@@ -15,7 +15,7 @@
     "displayName": "Daily Bible Readings",
     "description": "Daily readings, liturgical calendar, podcast player",
     "category": "Info",
-    "defaultSection": "center",
+    "defaultSection": "centerEnd",
     "allowMultiple": false
   }
 }
